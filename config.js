@@ -11,10 +11,14 @@ const ACC_CONFIG = {
 
   // 3. TikTok
   kenhTikTok: "https://www.tiktok.com/@THAY_ID_TIKTOK",
+  nhomTikTok: "https://www.tiktok.com/THAY_LINK_NHOM_TIKTOK",
 
   // 4. Facebook
   fbPage: "https://www.facebook.com/THAY_FANPAGE",
 
   // 5. YouTube (dùng cho bước 3 mở khoá Shop)
-  kenhYouTube: "https://www.youtube.com/@THAY_KENH_YOUTUBE"
+  kenhYouTube: "https://www.youtube.com/@THAY_KENH_YOUTUBE",
+
+  // 6. Video hướng dẫn nhận acc (để trống "" nếu chỉ dùng hướng dẫn chữ)
+  huongDanVideo: ""
 };
