@@ -301,6 +301,29 @@ footer{margin-top:24px;color:var(--text-muted);font-size:11.5px;font-weight:600;
 .btn-unlock.unlocked:hover{filter:brightness(1.1)}
 .modal-hint{margin-top:11px;color:#94a3b8;font-size:11.5px;line-height:1.45}
 
+.bb-guide{background:linear-gradient(145deg,#10b981,#047857);color:#fff}
+.guide-step{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;
+  padding:12px 13px;margin-bottom:10px;border-radius:14px;
+  background:#182235;border:1px solid rgba(255,255,255,.12);
+}
+.guide-num{
+  width:28px;height:28px;flex:0 0 28px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#f5c86b,#d99a26);
+  color:#0b101d;font-size:13px;font-weight:900;
+}
+.guide-body strong{display:block;color:#fff;font-size:13.5px;margin-bottom:3px}
+.guide-body span{display:block;color:var(--text-sub);font-size:12px;line-height:1.45}
+.btn-video-guide{
+  display:none;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:13px;margin-top:8px;border-radius:14px;
+  border:1.5px solid #ff4d4f;
+  background:linear-gradient(100deg,#e50914,#c4000b);
+  color:#fff;text-decoration:none;font-size:14px;font-weight:800;
+}
+.btn-video-guide.show{display:flex}
+
 /* Toast */
 .toast{
   position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
@@ -323,6 +346,42 @@ footer{margin-top:24px;color:var(--text-muted);font-size:11.5px;font-weight:600;
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Compact mobile layout so all sections fit cleanly on one phone screen */
+body{padding:14px 12px 24px}
+.container{max-width:430px}
+.status-badge{padding:4px 11px;margin-bottom:10px;font-size:11px;gap:6px}
+.status-dot{width:6px;height:6px}
+.avatar-wrap{width:76px;height:76px;margin:0 auto 9px}
+.avatar-ring{border-radius:20px;inset:-2px}
+.avatar-ring::after{border-radius:18px;inset:2px}
+.avatar-wrap img{width:68px;height:68px;border-radius:16px}
+.name-row{gap:6px;margin-bottom:3px}
+.site-title{font-size:clamp(19px,5.3vw,23px)}
+.verified{width:20px;height:20px;flex:0 0 20px}
+.verified svg{width:12px;height:12px}
+.site-sub{font-size:11.5px;line-height:1.3;margin-bottom:10px}
+.social-bar{gap:10px;margin-bottom:11px}
+.social-pill{width:38px;height:38px;border-radius:11px}
+.social-pill svg{width:19px;height:19px}
+.zalo-word{font-size:11px}
+.filter-tabs{gap:5px;padding:2px 2px 6px;margin-bottom:2px}
+.tab-btn{padding:5px 10px;font-size:11px}
+.section-block{margin-top:9px}
+.section-header{margin:0 2px 5px;font-size:10.5px;letter-spacing:.7px;gap:7px}
+.sec-icon{width:19px;height:19px;border-radius:5px}
+.sec-icon svg{width:11px;height:11px}
+.link-card{min-height:52px;padding:8px 11px;margin-bottom:6px;border-radius:12px}
+.card-left{gap:10px}
+.brand-box{width:36px;height:36px;flex:0 0 36px;border-radius:9px}
+.brand-box svg{width:19px;height:19px}
+.bb-zalo .zalo-word{font-size:11px!important}
+.card-title{font-size:13px;line-height:1.2}
+.card-desc{font-size:11px;margin-top:2px;line-height:1.25}
+.tag{margin-top:3px;padding:1px 6px;font-size:9.5px;border-radius:5px}
+.arrow-pill{width:24px;height:24px;flex:0 0 24px;font-size:15px;margin-left:6px}
+.note-box{margin-top:10px;padding:8px 11px;font-size:10.5px;line-height:1.35;border-radius:10px}
+footer{margin-top:12px;font-size:10px}
 </style>
 </head>
 <body>
@@ -373,11 +432,36 @@ footer{margin-top:24px;color:var(--text-muted);font-size:11.5px;font-weight:600;
   <!-- Filter Tabs -->
   <div class="filter-tabs" role="tablist" aria-label="Lọc danh mục">
     <button type="button" class="tab-btn active" data-filter="all">Tất cả</button>
+    <button type="button" class="tab-btn" data-filter="guide">Hướng dẫn</button>
     <button type="button" class="tab-btn" data-filter="shop">Shop Acc</button>
     <button type="button" class="tab-btn" data-filter="zalo">Zalo</button>
     <button type="button" class="tab-btn" data-filter="tiktok">TikTok</button>
     <button type="button" class="tab-btn" data-filter="fb">Facebook</button>
   </div>
+
+  <!-- 5. HƯỚNG DẪN NHẬN ACC -->
+  <section class="section-block" id="sec-guide" data-cat="guide">
+    <div class="section-header">
+      <span class="sec-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
+      Hướng Dẫn Nhận Acc
+    </div>
+
+    <button type="button" class="link-card" id="btn-open-guide" onclick="openGuideModal()">
+      <span class="card-left">
+        <span class="brand-box bb-guide">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 8h6M9 12h4"/></svg>
+        </span>
+        <span class="card-meta">
+          <span class="card-title">Cách Nhận Acc Liên Quân Free</span>
+          <span class="card-desc">Xem hướng dẫn chi tiết từng bước để nhận acc</span>
+          <span class="tag tag-green">Dành cho người mới</span>
+        </span>
+      </span>
+      <span class="arrow-pill">›</span>
+    </button>
+  </section>
 
   <!-- 1. SHOP NHẬN ACC -->
   <section class="section-block" id="sec-shop" data-cat="shop">
@@ -451,6 +535,24 @@ footer{margin-top:24px;color:var(--text-muted);font-size:11.5px;font-weight:600;
       </span>
       <span class="arrow-pill">›</span>
     </a>
+
+    <a href="#" class="link-card" data-link-key="nhomTikTok">
+      <span class="card-left">
+        <span class="brand-box bb-tiktok">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M16.6 5.8A4.2 4.2 0 0 1 15.6 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.2 7.2 0 0 0 4.2 1.3V7.3a4.2 4.2 0 0 1-3.2-1.5Z" fill="#25f4ee" transform="translate(-1,-0.6)"/>
+            <path d="M16.6 5.8A4.2 4.2 0 0 1 15.6 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.2 7.2 0 0 0 4.2 1.3V7.3a4.2 4.2 0 0 1-3.2-1.5Z" fill="#fe2c55" transform="translate(1,0.6)"/>
+            <path d="M16.6 5.8A4.2 4.2 0 0 1 15.6 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.2 7.2 0 0 0 4.2 1.3V7.3a4.2 4.2 0 0 1-3.2-1.5Z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="card-meta">
+          <span class="card-title">Nhóm TikTok Nhận Acc</span>
+          <span class="card-desc">Tham gia nhóm cộng đồng giao lưu &amp; săn acc</span>
+          <span class="tag tag-blue">Cộng đồng</span>
+        </span>
+      </span>
+      <span class="arrow-pill">›</span>
+    </a>
   </section>
 
   <!-- 4. FACEBOOK -->
@@ -476,7 +578,7 @@ footer{margin-top:24px;color:var(--text-muted);font-size:11.5px;font-weight:600;
     </a>
   </section>
 
-  <div class="note-box">
+<div class="note-box">
     <strong>Lưu ý an toàn:</strong> Chỉ truy cập đúng các liên kết chính thức ở trên và tuyệt đối <strong>không nhập mật khẩu tài khoản Garena cá nhân</strong> vào các trang lạ.
   </div>
 
@@ -529,6 +631,44 @@ footer{margin-top:24px;color:var(--text-muted);font-size:11.5px;font-weight:600;
   </div>
 </div>
 
+<!-- Modal hướng dẫn nhận acc -->
+<div class="modal-overlay" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-heading" onclick="if(event.target===this)closeGuideModal()">
+  <div class="unlock-modal">
+    <button class="close-modal" type="button" onclick="closeGuideModal()" aria-label="Đóng">✕</button>
+    <div class="modal-title" id="guide-heading">Hướng Dẫn Nhận Acc</div>
+    <div class="modal-sub">Làm theo 3 bước đơn giản dưới đây để nhận acc nhanh nhất:</div>
+
+    <div class="guide-step">
+      <div class="guide-num">1</div>
+      <div class="guide-body">
+        <strong>Tham gia nhóm &amp; theo dõi kênh</strong>
+        <span>Vào nhóm Zalo, nhóm TikTok và theo dõi Facebook để cập nhật lịch phát acc sớm nhất.</span>
+      </div>
+    </div>
+
+    <div class="guide-step">
+      <div class="guide-num">2</div>
+      <div class="guide-body">
+        <strong>Mở khoá Shop Nhận Acc Chính Thức</strong>
+        <span>Nhấn vào mục Shop ở đầu trang, hoàn thành đủ 3 bước (Follow TikTok, Follow Facebook, Đăng ký YouTube).</span>
+      </div>
+    </div>
+
+    <div class="guide-step">
+      <div class="guide-num">3</div>
+      <div class="guide-body">
+        <strong>Truy cập tangacclienquan.shop</strong>
+        <span>Nhấn Mở Khoá Shop Ngay để vào trang nhận acc. Lưu ý không nhập mật khẩu Garena cá nhân vào trang lạ.</span>
+      </div>
+    </div>
+
+    <a id="guide-video-btn" href="#" target="_blank" rel="noopener" class="btn-video-guide">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
+      <span>Xem Video Hướng Dẫn</span>
+    </a>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -538,8 +678,10 @@ const DEFAULT_LINKS = {
   shopChinh: "https://tangacclienquan.shop",
   nhomZalo: "",
   kenhTikTok: "https://www.tiktok.com",
+  nhomTikTok: "",
   fbPage: "https://www.facebook.com",
-  kenhYouTube: "https://www.youtube.com"
+  kenhYouTube: "https://www.youtube.com",
+  huongDanVideo: ""
 };
 
 let ACTIVE_LINKS = Object.assign({}, DEFAULT_LINKS);
@@ -573,6 +715,25 @@ function applyConfig(cfg) {
   if (tTik && ACTIVE_LINKS.kenhTikTok) tTik.href = ACTIVE_LINKS.kenhTikTok;
   if (tFb && ACTIVE_LINKS.fbPage) tFb.href = ACTIVE_LINKS.fbPage;
   if (tYt && ACTIVE_LINKS.kenhYouTube) tYt.href = ACTIVE_LINKS.kenhYouTube;
+  const gVid = document.getElementById("guide-video-btn");
+  if (gVid) {
+    if (ACTIVE_LINKS.huongDanVideo && ACTIVE_LINKS.huongDanVideo !== "#") {
+      gVid.href = ACTIVE_LINKS.huongDanVideo;
+      gVid.classList.add("show");
+    } else {
+      gVid.classList.remove("show");
+    }
+  }
+}
+
+function openGuideModal() {
+  document.getElementById("guide-modal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeGuideModal() {
+  document.getElementById("guide-modal").classList.remove("show");
+  document.body.style.overflow = "";
 }
 
 const STEPS = [
@@ -637,7 +798,7 @@ function goShopLink() {
   }
 }
 
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeShopModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeShopModal(); closeGuideModal(); } });
 
 // Báo khi người dùng nhấn vào mục chưa gắn link thật
 function showToast(msg) {
