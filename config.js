@@ -7,17 +7,17 @@ const ACC_CONFIG = {
   shopChinh: "https://tangacclienquan.shop",
 
   // 2. Nhóm Zalo nhận acc
-  nhomZalo: "https://zalo.me/g/THAY_LINK_NHOM_ZALO",
+  nhomZalo: "https://zalo.me/g/smzq5yifikchkxlbyame",
 
   // 3. TikTok
-  kenhTikTok: "https://www.tiktok.com/@THAY_ID_TIKTOK",
-  nhomTikTok: "https://www.tiktok.com/THAY_LINK_NHOM_TIKTOK",
+  kenhTikTok: "https://www.tiktok.com/@acclienquanmienph?_r=1&_t=ZS-9CMZB36CCbk",
+  nhomTikTok: "https://tiktok.me/group/ZSGbaUnkM/",
 
   // 4. Facebook
-  fbPage: "https://www.facebook.com/THAY_FANPAGE",
+  fbPage: "https://www.facebook.com/tangacclienquan/",
 
   // 5. YouTube (dùng cho bước 3 mở khoá Shop)
-  kenhYouTube: "https://www.youtube.com/@THAY_KENH_YOUTUBE",
+  kenhYouTube: "https://www.youtube.com/@shintangacclq",
 
   // 6. Video hướng dẫn nhận acc (để trống "" nếu chỉ dùng hướng dẫn chữ)
   huongDanVideo: ""
