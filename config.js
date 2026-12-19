@@ -20,5 +20,5 @@ const ACC_CONFIG = {
   kenhYouTube: "https://www.youtube.com/@shintangacclq",
 
   // 6. Video hướng dẫn nhận acc (để trống "" nếu chỉ dùng hướng dẫn chữ)
-  huongDanVideo: ""
+  huongDanVideo: "https://youtube.com/shorts/KXfQrLIqPcU?feature=share"
 };
